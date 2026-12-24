@@ -1,0 +1,44 @@
+[build] GQ: F3(B15+B31), adapter32, base-QKV r8/a16, Global-Q residual r16/a32, AMP=float16
+Loaded 388 SAM3 ViT tensors from /root/autodl-tmp/sam3/checkpoints/sam3.pt
+[measure] forward FLOPs
+[measure] inference speed
+[measure] peak training allocated/reserved memory
+{
+  "method": "SAM3-UNet FeatureSource GPSR GQ",
+  "model_configuration": "F3=B15+B31 fixed mean; Simple Adapter; base fused-QKV LoRA r8/a16; Global-Q residual LoRA r16/a32 on B7/B15/B23/B31",
+  "image_height": 1008,
+  "image_width": 1008,
+  "batch_size": 2,
+  "amp_enabled": true,
+  "amp_dtype": "float16",
+  "activation_checkpointing": true,
+  "checkpoint": "/root/autodl-tmp/sam3/checkpoints/sam3.pt",
+  "total_parameters": 449786692,
+  "trainable_parameters": 3548996,
+  "frozen_parameters": 446237696,
+  "trainable_ratio": 0.00789039796668773,
+  "simple_adapter_trainable_parameters": 2130944,
+  "base_qkv_lora_trainable_parameters": 1048576,
+  "global_q_residual_lora_trainable_parameters": 131072,
+  "feature_source_decoder_trainable_parameters": 238404,
+  "forward_flops_per_batch": 9393958416384,
+  "forward_gflops_per_batch": 9393.958416384,
+  "forward_flops_per_image": 4696979208192.0,
+  "forward_gflops_per_image": 4696.979208192,
+  "flops_method": "torch.profiler with_flops=True; sum of FLOPs reported for supported operators in one inference forward",
+  "inference_latency_ms_per_batch": 213.67301432291666,
+  "inference_ms_per_image": 106.83650716145833,
+  "inference_images_per_second": 9.360096343179158,
+  "inference_warmup_iterations": 10,
+  "inference_measure_iterations": 30,
+  "training_peak_allocated_bytes": 6307923456,
+  "training_peak_allocated_gib": 5.874711513519287,
+  "training_peak_reserved_bytes": 7738490880,
+  "training_peak_reserved_gib": 7.20703125,
+  "training_baseline_allocated_gib": 1.766737461090088,
+  "training_baseline_reserved_gib": 7.203125,
+  "training_warmup_iterations": 1,
+  "training_measure_iterations": 1,
+  "training_memory_scope": "model + synthetic 1008x1008 batch + focal/Lovasz loss + gradients + original three-group AdamW state; CUDA max_memory_allocated/reserved"
+}
+[done] Results: /root/autodl-tmp/PierAdapt-SAM3/benchmark_results/20260826_223959

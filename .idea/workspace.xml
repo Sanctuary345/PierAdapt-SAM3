@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="aded1708-6ef5-43ed-8f22-be87c4545874" name="Changes" comment="Initial commit">
+      <change afterPath="$PROJECT_DIR$/Bridge_Defect_Data/Bridge_Defect_Data" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/LICENSE.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/SAM3FeatureSource_GPSR.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/benchmark_results/20260826_223959/benchmark.log" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/benchmark_results/20260826_223959/sam3_gq_efficiency.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/benchmark_results/20260826_223959/sam3_gq_efficiency.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/benchmark_sam3_gq_efficiency.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/dataset.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/eval.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/infer_bridge_gq_val.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/logs/GQ.log" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/projection_residual_lora.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/requirements.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/agent/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/agent/agent_core.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/agent/client_llm.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/agent/client_sam3.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/agent/helpers/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/agent/helpers/boxes.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/agent/helpers/color_map.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/agent/helpers/keypoints.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/agent/helpers/mask_overlap_removal.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/agent/helpers/masks.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/agent/helpers/memory.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/agent/helpers/rle.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/agent/helpers/roi_align.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/agent/helpers/rotated_boxes.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/agent/helpers/som_utils.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/agent/helpers/visualizer.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/agent/helpers/zoom_in.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/agent/inference.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/agent/system_prompts/system_prompt.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/agent/system_prompts/system_prompt_iterative_checking.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/agent/viz.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/eval/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/eval/cgf1_eval.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/eval/coco_eval.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/eval/coco_eval_offline.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/eval/coco_reindex.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/eval/coco_writer.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/eval/conversion_util.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/eval/demo_eval.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/eval/hota_eval_toolkit/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/eval/hota_eval_toolkit/run_ytvis_eval.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/eval/hota_eval_toolkit/trackeval/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/eval/hota_eval_toolkit/trackeval/_timing.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/eval/hota_eval_toolkit/trackeval/datasets/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/eval/hota_eval_toolkit/trackeval/datasets/_base_dataset.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/eval/hota_eval_toolkit/trackeval/datasets/tao_ow.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/eval/hota_eval_toolkit/trackeval/datasets/youtube_vis.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/eval/hota_eval_toolkit/trackeval/eval.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/eval/hota_eval_toolkit/trackeval/metrics/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/eval/hota_eval_toolkit/trackeval/metrics/_base_metric.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/eval/hota_eval_toolkit/trackeval/metrics/count.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/eval/hota_eval_toolkit/trackeval/metrics/hota.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/eval/hota_eval_toolkit/trackeval/utils.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/eval/postprocessors.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/eval/saco_veval_eval.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/eval/saco_veval_evaluators.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/eval/teta_eval_toolkit/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/eval/teta_eval_toolkit/_timing.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/eval/teta_eval_toolkit/config.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/eval/teta_eval_toolkit/datasets/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/eval/teta_eval_toolkit/datasets/_base_dataset.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/eval/teta_eval_toolkit/datasets/coco.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/eval/teta_eval_toolkit/datasets/tao.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/eval/teta_eval_toolkit/eval.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/eval/teta_eval_toolkit/metrics/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/eval/teta_eval_toolkit/metrics/_base_metric.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/eval/teta_eval_toolkit/metrics/teta.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/eval/teta_eval_toolkit/utils.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/eval/ytvis_coco_wrapper.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/eval/ytvis_eval.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/logger.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/model/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/model/act_ckpt_utils.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/model/box_ops.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/model/data_misc.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/model/decoder.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/model/edt.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/model/encoder.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/model/geometry_encoders.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/model/io_utils.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/model/maskformer_segmentation.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/model/memory.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/model/model_misc.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/model/necks.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/model/position_encoding.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/model/sam1_task_predictor.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/model/sam3_image.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/model/sam3_image_processor.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/model/sam3_tracker_base.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/model/sam3_tracker_utils.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/model/sam3_tracking_predictor.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/model/sam3_video_base.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/model/sam3_video_inference.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/model/sam3_video_predictor.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/model/text_encoder_ve.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/model/tokenizer_ve.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/model/utils/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/model/utils/misc.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/model/utils/sam1_utils.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/model/utils/sam2_utils.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/model/vitdet.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/model/vl_combiner.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/model_builder.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/perflib/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/perflib/associate_det_trk.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/perflib/compile.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/perflib/connected_components.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/perflib/fa3.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/perflib/masks_ops.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/perflib/nms.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/perflib/tests/assets/masks.tiff" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/perflib/tests/tests.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/perflib/triton/connected_components.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/perflib/triton/nms.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/sam/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/sam/common.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/sam/mask_decoder.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/sam/prompt_encoder.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/sam/rope.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/sam/transformer.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/configs/eval_base.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/configs/gold_image_evals/sam3_gold_image_attributes.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/configs/gold_image_evals/sam3_gold_image_crowded.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/configs/gold_image_evals/sam3_gold_image_fg_food.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/configs/gold_image_evals/sam3_gold_image_fg_sports.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/configs/gold_image_evals/sam3_gold_image_metaclip_nps.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/configs/gold_image_evals/sam3_gold_image_sa1b_nps.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/configs/gold_image_evals/sam3_gold_image_wiki_common.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/configs/odinw13/odinw_text_and_visual.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/configs/odinw13/odinw_text_only.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/configs/odinw13/odinw_text_only_positive.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/configs/odinw13/odinw_text_only_train.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/configs/odinw13/odinw_visual_only.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/configs/roboflow_v100/roboflow_v100_eval.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/configs/roboflow_v100/roboflow_v100_full_ft_100_images.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/configs/saco_video_evals/saco_veval_sav_test.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/configs/saco_video_evals/saco_veval_sav_test_noheur.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/configs/saco_video_evals/saco_veval_sav_val.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/configs/saco_video_evals/saco_veval_sav_val_noheur.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/configs/saco_video_evals/saco_veval_smartglasses_test.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/configs/saco_video_evals/saco_veval_smartglasses_test_noheur.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/configs/saco_video_evals/saco_veval_smartglasses_val.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/configs/saco_video_evals/saco_veval_smartglasses_val_noheur.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/configs/saco_video_evals/saco_veval_yt1b_test.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/configs/saco_video_evals/saco_veval_yt1b_test_noheur.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/configs/saco_video_evals/saco_veval_yt1b_val.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/configs/saco_video_evals/saco_veval_yt1b_val_noheur.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/configs/silver_image_evals/sam3_silver_image_bdd100k.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/configs/silver_image_evals/sam3_silver_image_droid.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/configs/silver_image_evals/sam3_silver_image_ego4d.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/configs/silver_image_evals/sam3_silver_image_fathomnet.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/configs/silver_image_evals/sam3_silver_image_food_rec.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/configs/silver_image_evals/sam3_silver_image_geode.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/configs/silver_image_evals/sam3_silver_image_inaturalist.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/configs/silver_image_evals/sam3_silver_image_nga.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/configs/silver_image_evals/sam3_silver_image_sav.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/configs/silver_image_evals/sam3_silver_image_yt1b.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/data/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/data/coco_json_loaders.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/data/collator.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/data/sam3_image_dataset.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/data/sam3_video_dataset.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/data/torch_dataset.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/loss/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/loss/loss_fns.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/loss/mask_sampling.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/loss/sam3_loss.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/loss/sigmoid_focal_loss.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/masks_ops.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/matcher.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/nms_helper.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/optim/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/optim/optimizer.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/optim/schedulers.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/train.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/trainer.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/transforms/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/transforms/basic.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/transforms/basic_for_api.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/transforms/filter_query_transforms.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/transforms/point_sampling.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/transforms/segmentation.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/utils/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/utils/checkpoint_utils.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/utils/distributed.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/utils/logger.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/train/utils/train_utils.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sam3/visualization_utils.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/segmentation_utils.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/train_gq.sh" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/train_projection.py" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {
+    "state": "OPEN",
+    "assignee": "Sanctuary345"
+  }
+}]]></component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/Sanctuary345/PierAdapt-SAM3.git",
+    "accountId": "9332df49-f231-4eac-a20b-71a5327762ad"
+  }
+}]]></component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "customColor": "",
+  "associatedIndex": 1
+}]]></component>
+  <component name="ProjectId" id="3NtkPCmelYHNzAhxQGnOrNtlOGe" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "clean-main",
+    "last_opened_file_path": "E:/科研/学术论文/视觉基础模型微调/Github项目/PierAdapt-SAM3",
+    "nodejs_package_manager_path": "npm",
+    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true"
+  }
+}]]></component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-python-sdk-73a66231627c-5bd6d13a2a75-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-262.10968.92" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="aded1708-6ef5-43ed-8f22-be87c4545874" name="Changes" comment="" />
+      <created>1798073728041</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1798073728041</updated>
+    </task>
+    <task id="LOCAL-00001" summary="Initial commit">
+      <option name="closed" value="true" />
+      <created>1798074285144</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1798074285144</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Initial commit" />
+    <option name="LAST_COMMIT_MESSAGE" value="Initial commit" />
+  </component>
+</project>

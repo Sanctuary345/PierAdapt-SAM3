@@ -1,0 +1,1039 @@
+
+libgomp: Invalid value for environment variable OMP_NUM_THREADS
+
+PIERADAPT-SAM3 | FEATURE-SOURCE F3 + GLOBAL-Q RESIDUAL LORA
+Experiment: G-Q
+Feature source: F3 = B15+B31
+Fusion: one SHARED 1024->128 projection + fixed 0.5/0.5 mean
+Decoder: unchanged ProgressiveDiagnosticDecoder 72->126->252->504->1008
+Encoder: frozen SAM3 + 32 original Simple Adapters
+LoRA: base fused-QKV r8 on all blocks + Global projection-specific residual
+Initialization: official sam3.pt only; no task checkpoint warm-start
+LR: decoder=0.0002, adapter=0.0002, LoRA=0.0001
+Output: work_dir/feature_source_F3_GQ_4class_1008x1008
+
+[Dataset] mode=train, images=871, size=1008x1008
+[Dataset] mode=val, images=218, size=1008x1008
+Training samples: 871
+Validation samples: 218
+Loaded 388 SAM3 ViT tensors from /root/tf-logs/sam3/checkpoints/sam3.pt
+
+========== Parameter Summary ==========
+Trainable parameters: 3,548,996
+Frozen parameters:    446,237,696
+Total parameters:     449,786,692
+  - simple_adapter: tensors=128, parameters=2,130,944
+  - base_qkv_lora: tensors=64, parameters=1,048,576
+  - projection_residual_lora: tensors=8, parameters=131,072
+  - feature_source_head: tensors=49, parameters=238,404
+Architecture summary: {'model': 'SAM3FeatureSourceGPSR', 'source_mode': 'F3_B15_B31', 'projection': 'q', 'total': 449786692, 'trainable': 3548996, 'frozen': 446237696, 'simple_adapter_trainable': 2130944, 'lora_trainable': 1179648, 'feature_source_head_trainable': 238404}
+=======================================
+
+Optimizer group 0 (decoder): F3 shared source projection + unchanged progressive decoder | tensors=49 | parameters=238,404 | lr=0.0002
+Optimizer group 1 (simple_adapter): 32 original Simple Adapters | tensors=128 | parameters=2,130,944 | lr=0.0002
+Optimizer group 2 (lora): base fused-QKV r8 + Global projection-specific residual LoRA | tensors=72 | parameters=1,179,648 | lr=0.0001
+First-batch output: (2, 4, 1008, 1008) expected: (2, 4, 1008, 1008)
+Epoch [01/30] Iter [0001/0436] | Loss: 0.890424 | Focal: 0.114020 | Lovasz: 0.776404
+Epoch [01/30] Iter [0051/0436] | Loss: 0.745504 | Focal: 0.077112 | Lovasz: 0.668392
+Epoch [01/30] Iter [0101/0436] | Loss: 0.604855 | Focal: 0.054710 | Lovasz: 0.550144
+Epoch [01/30] Iter [0151/0436] | Loss: 0.554163 | Focal: 0.039245 | Lovasz: 0.514918
+Epoch [01/30] Iter [0201/0436] | Loss: 0.488448 | Focal: 0.026411 | Lovasz: 0.462037
+Epoch [01/30] Iter [0251/0436] | Loss: 0.455983 | Focal: 0.018431 | Lovasz: 0.437551
+Epoch [01/30] Iter [0301/0436] | Loss: 0.383976 | Focal: 0.013300 | Lovasz: 0.370676
+Epoch [01/30] Iter [0351/0436] | Loss: 0.475748 | Focal: 0.010878 | Lovasz: 0.464869
+Epoch [01/30] Iter [0401/0436] | Loss: 0.364953 | Focal: 0.008531 | Lovasz: 0.356422
+
+Epoch 1 Training Finished
+Train Loss: 0.512195
+Focal Loss: 0.034478
+Lovasz Loss: 0.477717
+
+==============================================================================
+Validation Results - Epoch 1
+==============================================================================
+Validation Loss: 0.352640
+------------------------------------------------------------------------------
+Background         | IoU: 0.9609 | Dice: 0.9801 | Acc: 0.9646 | GT pixels: 217639948
+Crack              | IoU: 0.5317 | Dice: 0.6942 | Acc: 0.6140 | GT pixels: 1394131
+Exposed rebar      | IoU: 0.5907 | Dice: 0.7427 | Acc: 0.7900 | GT pixels: 2210923
+Spalling           | IoU: 0.0355 | Dice: 0.0685 | Acc: 0.9892 | GT pixels: 256950
+------------------------------------------------------------------------------
+All-class mIoU:   0.5297
+Foreground mIoU:  0.3859
+All-class mDice:  0.6214
+Foreground mDice: 0.5018
+Pixel Accuracy:   0.9607
+==============================================================================
+
+New best: G-Q, epoch=1, mIoU=0.5297, saved to work_dir/feature_source_F3_GQ_4class_1008x1008/FeatureSource-F3-GQ-best.pth
+Learning rates after epoch 1 : decoder=0.00019945, simple_adapter=0.00019945, lora=0.00009973
+Epoch [02/30] Iter [0001/0436] | Loss: 0.302938 | Focal: 0.006211 | Lovasz: 0.296727
+Epoch [02/30] Iter [0051/0436] | Loss: 0.285782 | Focal: 0.003990 | Lovasz: 0.281792
+Epoch [02/30] Iter [0101/0436] | Loss: 0.429143 | Focal: 0.003594 | Lovasz: 0.425549
+Epoch [02/30] Iter [0151/0436] | Loss: 0.236609 | Focal: 0.002862 | Lovasz: 0.233747
+Epoch [02/30] Iter [0201/0436] | Loss: 0.246366 | Focal: 0.003460 | Lovasz: 0.242905
+Epoch [02/30] Iter [0251/0436] | Loss: 0.229215 | Focal: 0.002559 | Lovasz: 0.226656
+Epoch [02/30] Iter [0301/0436] | Loss: 0.313441 | Focal: 0.003225 | Lovasz: 0.310215
+Epoch [02/30] Iter [0351/0436] | Loss: 0.340560 | Focal: 0.005663 | Lovasz: 0.334898
+Epoch [02/30] Iter [0401/0436] | Loss: 0.447335 | Focal: 0.010213 | Lovasz: 0.437122
+
+Epoch 2 Training Finished
+Train Loss: 0.299128
+Focal Loss: 0.003717
+Lovasz Loss: 0.295412
+
+==============================================================================
+Validation Results - Epoch 2
+==============================================================================
+Validation Loss: 0.232615
+------------------------------------------------------------------------------
+Background         | IoU: 0.9913 | Dice: 0.9957 | Acc: 0.9950 | GT pixels: 217639948
+Crack              | IoU: 0.5752 | Dice: 0.7304 | Acc: 0.6480 | GT pixels: 1394131
+Exposed rebar      | IoU: 0.6410 | Dice: 0.7812 | Acc: 0.8727 | GT pixels: 2210923
+Spalling           | IoU: 0.5780 | Dice: 0.7326 | Acc: 0.8613 | GT pixels: 256950
+------------------------------------------------------------------------------
+All-class mIoU:   0.6964
+Foreground mIoU:  0.5981
+All-class mDice:  0.8100
+Foreground mDice: 0.7481
+Pixel Accuracy:   0.9914
+==============================================================================
+
+New best: G-Q, epoch=2, mIoU=0.6964, saved to work_dir/feature_source_F3_GQ_4class_1008x1008/FeatureSource-F3-GQ-best.pth
+Learning rates after epoch 2 : decoder=0.00019782, simple_adapter=0.00019782, lora=0.00009891
+Epoch [03/30] Iter [0001/0436] | Loss: 0.209533 | Focal: 0.001579 | Lovasz: 0.207955
+Epoch [03/30] Iter [0051/0436] | Loss: 0.202275 | Focal: 0.001418 | Lovasz: 0.200857
+Epoch [03/30] Iter [0101/0436] | Loss: 0.330928 | Focal: 0.002927 | Lovasz: 0.328000
+Epoch [03/30] Iter [0151/0436] | Loss: 0.198943 | Focal: 0.001712 | Lovasz: 0.197231
+Epoch [03/30] Iter [0201/0436] | Loss: 0.209279 | Focal: 0.001794 | Lovasz: 0.207485
+Epoch [03/30] Iter [0251/0436] | Loss: 0.179645 | Focal: 0.003091 | Lovasz: 0.176554
+Epoch [03/30] Iter [0301/0436] | Loss: 0.201231 | Focal: 0.002960 | Lovasz: 0.198270
+Epoch [03/30] Iter [0351/0436] | Loss: 0.252396 | Focal: 0.001921 | Lovasz: 0.250475
+Epoch [03/30] Iter [0401/0436] | Loss: 0.233475 | Focal: 0.009576 | Lovasz: 0.223899
+
+Epoch 3 Training Finished
+Train Loss: 0.256446
+Focal Loss: 0.002733
+Lovasz Loss: 0.253713
+
+==============================================================================
+Validation Results - Epoch 3
+==============================================================================
+Validation Loss: 0.211939
+------------------------------------------------------------------------------
+Background         | IoU: 0.9925 | Dice: 0.9963 | Acc: 0.9976 | GT pixels: 217639948
+Crack              | IoU: 0.5951 | Dice: 0.7461 | Acc: 0.6639 | GT pixels: 1394131
+Exposed rebar      | IoU: 0.6558 | Dice: 0.7921 | Acc: 0.7266 | GT pixels: 2210923
+Spalling           | IoU: 0.5787 | Dice: 0.7331 | Acc: 0.8682 | GT pixels: 256950
+------------------------------------------------------------------------------
+All-class mIoU:   0.7055
+Foreground mIoU:  0.6099
+All-class mDice:  0.8169
+Foreground mDice: 0.7571
+Pixel Accuracy:   0.9926
+==============================================================================
+
+New best: G-Q, epoch=3, mIoU=0.7055, saved to work_dir/feature_source_F3_GQ_4class_1008x1008/FeatureSource-F3-GQ-best.pth
+Learning rates after epoch 3 : decoder=0.00019511, simple_adapter=0.00019511, lora=0.00009756
+Epoch [04/30] Iter [0001/0436] | Loss: 0.197526 | Focal: 0.001386 | Lovasz: 0.196140
+Epoch [04/30] Iter [0051/0436] | Loss: 0.178647 | Focal: 0.001340 | Lovasz: 0.177308
+Epoch [04/30] Iter [0101/0436] | Loss: 0.190043 | Focal: 0.001068 | Lovasz: 0.188976
+Epoch [04/30] Iter [0151/0436] | Loss: 0.173063 | Focal: 0.001100 | Lovasz: 0.171963
+Epoch [04/30] Iter [0201/0436] | Loss: 0.429166 | Focal: 0.002798 | Lovasz: 0.426368
+Epoch [04/30] Iter [0251/0436] | Loss: 0.139660 | Focal: 0.000956 | Lovasz: 0.138705
+Epoch [04/30] Iter [0301/0436] | Loss: 0.336013 | Focal: 0.004084 | Lovasz: 0.331929
+Epoch [04/30] Iter [0351/0436] | Loss: 0.239153 | Focal: 0.001298 | Lovasz: 0.237855
+Epoch [04/30] Iter [0401/0436] | Loss: 0.152669 | Focal: 0.001271 | Lovasz: 0.151398
+
+Epoch 4 Training Finished
+Train Loss: 0.235826
+Focal Loss: 0.002406
+Lovasz Loss: 0.233420
+
+==============================================================================
+Validation Results - Epoch 4
+==============================================================================
+Validation Loss: 0.192717
+------------------------------------------------------------------------------
+Background         | IoU: 0.9928 | Dice: 0.9964 | Acc: 0.9965 | GT pixels: 217639948
+Crack              | IoU: 0.6249 | Dice: 0.7691 | Acc: 0.7261 | GT pixels: 1394131
+Exposed rebar      | IoU: 0.7046 | Dice: 0.8267 | Acc: 0.8286 | GT pixels: 2210923
+Spalling           | IoU: 0.5253 | Dice: 0.6888 | Acc: 0.8355 | GT pixels: 256950
+------------------------------------------------------------------------------
+All-class mIoU:   0.7119
+Foreground mIoU:  0.6183
+All-class mDice:  0.8203
+Foreground mDice: 0.7615
+Pixel Accuracy:   0.9929
+==============================================================================
+
+New best: G-Q, epoch=4, mIoU=0.7119, saved to work_dir/feature_source_F3_GQ_4class_1008x1008/FeatureSource-F3-GQ-best.pth
+Learning rates after epoch 4 : decoder=0.00019136, simple_adapter=0.00019136, lora=0.00009568
+Epoch [05/30] Iter [0001/0436] | Loss: 0.370953 | Focal: 0.004558 | Lovasz: 0.366395
+Epoch [05/30] Iter [0051/0436] | Loss: 0.242904 | Focal: 0.001976 | Lovasz: 0.240928
+Epoch [05/30] Iter [0101/0436] | Loss: 0.205008 | Focal: 0.001275 | Lovasz: 0.203733
+Epoch [05/30] Iter [0151/0436] | Loss: 0.309158 | Focal: 0.003917 | Lovasz: 0.305240
+Epoch [05/30] Iter [0201/0436] | Loss: 0.158068 | Focal: 0.001549 | Lovasz: 0.156519
+Epoch [05/30] Iter [0251/0436] | Loss: 0.185031 | Focal: 0.001502 | Lovasz: 0.183530
+Epoch [05/30] Iter [0301/0436] | Loss: 0.198205 | Focal: 0.001332 | Lovasz: 0.196873
+Epoch [05/30] Iter [0351/0436] | Loss: 0.178927 | Focal: 0.001277 | Lovasz: 0.177650
+Epoch [05/30] Iter [0401/0436] | Loss: 0.174233 | Focal: 0.002372 | Lovasz: 0.171861
+
+Epoch 5 Training Finished
+Train Loss: 0.226277
+Focal Loss: 0.002307
+Lovasz Loss: 0.223971
+
+==============================================================================
+Validation Results - Epoch 5
+==============================================================================
+Validation Loss: 0.196578
+------------------------------------------------------------------------------
+Background         | IoU: 0.9927 | Dice: 0.9963 | Acc: 0.9960 | GT pixels: 217639948
+Crack              | IoU: 0.6053 | Dice: 0.7541 | Acc: 0.6839 | GT pixels: 1394131
+Exposed rebar      | IoU: 0.7051 | Dice: 0.8270 | Acc: 0.8707 | GT pixels: 2210923
+Spalling           | IoU: 0.5734 | Dice: 0.7289 | Acc: 0.9364 | GT pixels: 256950
+------------------------------------------------------------------------------
+All-class mIoU:   0.7191
+Foreground mIoU:  0.6279
+All-class mDice:  0.8266
+Foreground mDice: 0.7700
+Pixel Accuracy:   0.9928
+==============================================================================
+
+New best: G-Q, epoch=5, mIoU=0.7191, saved to work_dir/feature_source_F3_GQ_4class_1008x1008/FeatureSource-F3-GQ-best.pth
+Learning rates after epoch 5 : decoder=0.00018661, simple_adapter=0.00018661, lora=0.00009331
+Epoch [06/30] Iter [0001/0436] | Loss: 0.250393 | Focal: 0.002917 | Lovasz: 0.247475
+Epoch [06/30] Iter [0051/0436] | Loss: 0.131253 | Focal: 0.001501 | Lovasz: 0.129752
+Epoch [06/30] Iter [0101/0436] | Loss: 0.389514 | Focal: 0.002510 | Lovasz: 0.387004
+Epoch [06/30] Iter [0151/0436] | Loss: 0.120879 | Focal: 0.000639 | Lovasz: 0.120240
+Epoch [06/30] Iter [0201/0436] | Loss: 0.143341 | Focal: 0.002293 | Lovasz: 0.141048
+Epoch [06/30] Iter [0251/0436] | Loss: 0.187889 | Focal: 0.001221 | Lovasz: 0.186668
+Epoch [06/30] Iter [0301/0436] | Loss: 0.217083 | Focal: 0.001630 | Lovasz: 0.215454
+Epoch [06/30] Iter [0351/0436] | Loss: 0.247178 | Focal: 0.001885 | Lovasz: 0.245293
+Epoch [06/30] Iter [0401/0436] | Loss: 0.168703 | Focal: 0.001399 | Lovasz: 0.167304
+
+Epoch 6 Training Finished
+Train Loss: 0.213598
+Focal Loss: 0.002359
+Lovasz Loss: 0.211240
+
+==============================================================================
+Validation Results - Epoch 6
+==============================================================================
+Validation Loss: 0.191358
+------------------------------------------------------------------------------
+Background         | IoU: 0.9925 | Dice: 0.9962 | Acc: 0.9965 | GT pixels: 217639948
+Crack              | IoU: 0.6355 | Dice: 0.7771 | Acc: 0.7268 | GT pixels: 1394131
+Exposed rebar      | IoU: 0.6953 | Dice: 0.8203 | Acc: 0.7928 | GT pixels: 2210923
+Spalling           | IoU: 0.4433 | Dice: 0.6143 | Acc: 0.8930 | GT pixels: 256950
+------------------------------------------------------------------------------
+All-class mIoU:   0.6917
+Foreground mIoU:  0.5914
+All-class mDice:  0.8020
+Foreground mDice: 0.7372
+Pixel Accuracy:   0.9926
+==============================================================================
+
+Learning rates after epoch 6 : decoder=0.00018091, simple_adapter=0.00018091, lora=0.00009046
+Epoch [07/30] Iter [0001/0436] | Loss: 0.216539 | Focal: 0.001774 | Lovasz: 0.214766
+Epoch [07/30] Iter [0051/0436] | Loss: 0.136563 | Focal: 0.001944 | Lovasz: 0.134619
+Epoch [07/30] Iter [0101/0436] | Loss: 0.195829 | Focal: 0.003218 | Lovasz: 0.192611
+Epoch [07/30] Iter [0151/0436] | Loss: 0.285173 | Focal: 0.001893 | Lovasz: 0.283280
+Epoch [07/30] Iter [0201/0436] | Loss: 0.165267 | Focal: 0.001977 | Lovasz: 0.163290
+Epoch [07/30] Iter [0251/0436] | Loss: 0.176925 | Focal: 0.000840 | Lovasz: 0.176085
+Epoch [07/30] Iter [0301/0436] | Loss: 0.101735 | Focal: 0.000814 | Lovasz: 0.100922
+Epoch [07/30] Iter [0351/0436] | Loss: 0.282440 | Focal: 0.002010 | Lovasz: 0.280430
+Epoch [07/30] Iter [0401/0436] | Loss: 0.220552 | Focal: 0.002874 | Lovasz: 0.217678
+
+Epoch 7 Training Finished
+Train Loss: 0.215700
+Focal Loss: 0.002413
+Lovasz Loss: 0.213287
+
+==============================================================================
+Validation Results - Epoch 7
+==============================================================================
+Validation Loss: 0.190595
+------------------------------------------------------------------------------
+Background         | IoU: 0.9930 | Dice: 0.9965 | Acc: 0.9974 | GT pixels: 217639948
+Crack              | IoU: 0.6410 | Dice: 0.7813 | Acc: 0.7566 | GT pixels: 1394131
+Exposed rebar      | IoU: 0.6641 | Dice: 0.7982 | Acc: 0.7160 | GT pixels: 2210923
+Spalling           | IoU: 0.5278 | Dice: 0.6909 | Acc: 0.9072 | GT pixels: 256950
+------------------------------------------------------------------------------
+All-class mIoU:   0.7065
+Foreground mIoU:  0.6110
+All-class mDice:  0.8167
+Foreground mDice: 0.7568
+Pixel Accuracy:   0.9929
+==============================================================================
+
+Learning rates after epoch 7 : decoder=0.00017433, simple_adapter=0.00017433, lora=0.00008717
+Epoch [08/30] Iter [0001/0436] | Loss: 0.184790 | Focal: 0.003031 | Lovasz: 0.181760
+Epoch [08/30] Iter [0051/0436] | Loss: 0.140123 | Focal: 0.000954 | Lovasz: 0.139169
+Epoch [08/30] Iter [0101/0436] | Loss: 0.152918 | Focal: 0.003379 | Lovasz: 0.149539
+Epoch [08/30] Iter [0151/0436] | Loss: 0.145039 | Focal: 0.000614 | Lovasz: 0.144425
+Epoch [08/30] Iter [0201/0436] | Loss: 0.220875 | Focal: 0.002821 | Lovasz: 0.218055
+Epoch [08/30] Iter [0251/0436] | Loss: 0.190199 | Focal: 0.001271 | Lovasz: 0.188928
+Epoch [08/30] Iter [0301/0436] | Loss: 0.439244 | Focal: 0.002615 | Lovasz: 0.436629
+Epoch [08/30] Iter [0351/0436] | Loss: 0.162802 | Focal: 0.001120 | Lovasz: 0.161682
+Epoch [08/30] Iter [0401/0436] | Loss: 0.122661 | Focal: 0.001031 | Lovasz: 0.121631
+
+Epoch 8 Training Finished
+Train Loss: 0.212039
+Focal Loss: 0.002287
+Lovasz Loss: 0.209752
+
+==============================================================================
+Validation Results - Epoch 8
+==============================================================================
+Validation Loss: 0.198620
+------------------------------------------------------------------------------
+Background         | IoU: 0.9931 | Dice: 0.9965 | Acc: 0.9978 | GT pixels: 217639948
+Crack              | IoU: 0.6152 | Dice: 0.7618 | Acc: 0.6835 | GT pixels: 1394131
+Exposed rebar      | IoU: 0.6676 | Dice: 0.8007 | Acc: 0.7419 | GT pixels: 2210923
+Spalling           | IoU: 0.6605 | Dice: 0.7955 | Acc: 0.9099 | GT pixels: 256950
+------------------------------------------------------------------------------
+All-class mIoU:   0.7341
+Foreground mIoU:  0.6478
+All-class mDice:  0.8386
+Foreground mDice: 0.7860
+Pixel Accuracy:   0.9931
+==============================================================================
+
+New best: G-Q, epoch=8, mIoU=0.7341, saved to work_dir/feature_source_F3_GQ_4class_1008x1008/FeatureSource-F3-GQ-best.pth
+Learning rates after epoch 8 : decoder=0.00016693, simple_adapter=0.00016693, lora=0.00008347
+Epoch [09/30] Iter [0001/0436] | Loss: 0.216824 | Focal: 0.001972 | Lovasz: 0.214852
+Epoch [09/30] Iter [0051/0436] | Loss: 0.199198 | Focal: 0.001353 | Lovasz: 0.197845
+Epoch [09/30] Iter [0101/0436] | Loss: 0.137537 | Focal: 0.000883 | Lovasz: 0.136654
+Epoch [09/30] Iter [0151/0436] | Loss: 0.247302 | Focal: 0.004204 | Lovasz: 0.243097
+Epoch [09/30] Iter [0201/0436] | Loss: 0.209102 | Focal: 0.012071 | Lovasz: 0.197031
+Epoch [09/30] Iter [0251/0436] | Loss: 0.232403 | Focal: 0.001112 | Lovasz: 0.231291
+Epoch [09/30] Iter [0301/0436] | Loss: 0.134730 | Focal: 0.003096 | Lovasz: 0.131634
+Epoch [09/30] Iter [0351/0436] | Loss: 0.247541 | Focal: 0.001513 | Lovasz: 0.246028
+Epoch [09/30] Iter [0401/0436] | Loss: 0.211165 | Focal: 0.001704 | Lovasz: 0.209461
+
+Epoch 9 Training Finished
+Train Loss: 0.209588
+Focal Loss: 0.002454
+Lovasz Loss: 0.207134
+
+==============================================================================
+Validation Results - Epoch 9
+==============================================================================
+Validation Loss: 0.182515
+------------------------------------------------------------------------------
+Background         | IoU: 0.9919 | Dice: 0.9959 | Acc: 0.9949 | GT pixels: 217639948
+Crack              | IoU: 0.6395 | Dice: 0.7801 | Acc: 0.7417 | GT pixels: 1394131
+Exposed rebar      | IoU: 0.7255 | Dice: 0.8409 | Acc: 0.8663 | GT pixels: 2210923
+Spalling           | IoU: 0.3476 | Dice: 0.5159 | Acc: 0.9563 | GT pixels: 256950
+------------------------------------------------------------------------------
+All-class mIoU:   0.6761
+Foreground mIoU:  0.5709
+All-class mDice:  0.7832
+Foreground mDice: 0.7123
+Pixel Accuracy:   0.9920
+==============================================================================
+
+Learning rates after epoch 9 : decoder=0.00015880, simple_adapter=0.00015880, lora=0.00007941
+Epoch [10/30] Iter [0001/0436] | Loss: 0.264019 | Focal: 0.004931 | Lovasz: 0.259088
+Epoch [10/30] Iter [0051/0436] | Loss: 0.117097 | Focal: 0.000754 | Lovasz: 0.116343
+Epoch [10/30] Iter [0101/0436] | Loss: 0.229129 | Focal: 0.011898 | Lovasz: 0.217231
+Epoch [10/30] Iter [0151/0436] | Loss: 0.130276 | Focal: 0.002258 | Lovasz: 0.128018
+Epoch [10/30] Iter [0201/0436] | Loss: 0.202149 | Focal: 0.003379 | Lovasz: 0.198770
+Epoch [10/30] Iter [0251/0436] | Loss: 0.208666 | Focal: 0.001148 | Lovasz: 0.207518
+Epoch [10/30] Iter [0301/0436] | Loss: 0.234157 | Focal: 0.004883 | Lovasz: 0.229274
+Epoch [10/30] Iter [0351/0436] | Loss: 0.201929 | Focal: 0.002189 | Lovasz: 0.199740
+Epoch [10/30] Iter [0401/0436] | Loss: 0.100577 | Focal: 0.002125 | Lovasz: 0.098452
+
+Epoch 10 Training Finished
+Train Loss: 0.204394
+Focal Loss: 0.002500
+Lovasz Loss: 0.201894
+
+==============================================================================
+Validation Results - Epoch 10
+==============================================================================
+Validation Loss: 0.178122
+------------------------------------------------------------------------------
+Background         | IoU: 0.9933 | Dice: 0.9966 | Acc: 0.9964 | GT pixels: 217639948
+Crack              | IoU: 0.6413 | Dice: 0.7815 | Acc: 0.7459 | GT pixels: 1394131
+Exposed rebar      | IoU: 0.7242 | Dice: 0.8400 | Acc: 0.8574 | GT pixels: 2210923
+Spalling           | IoU: 0.5821 | Dice: 0.7359 | Acc: 0.9274 | GT pixels: 256950
+------------------------------------------------------------------------------
+All-class mIoU:   0.7352
+Foreground mIoU:  0.6492
+All-class mDice:  0.8385
+Foreground mDice: 0.7858
+Pixel Accuracy:   0.9933
+==============================================================================
+
+New best: G-Q, epoch=10, mIoU=0.7352, saved to work_dir/feature_source_F3_GQ_4class_1008x1008/FeatureSource-F3-GQ-best.pth
+Learning rates after epoch 10 : decoder=0.00015003, simple_adapter=0.00015003, lora=0.00007503
+Epoch [11/30] Iter [0001/0436] | Loss: 0.273416 | Focal: 0.001554 | Lovasz: 0.271862
+Epoch [11/30] Iter [0051/0436] | Loss: 0.193476 | Focal: 0.001937 | Lovasz: 0.191539
+Epoch [11/30] Iter [0101/0436] | Loss: 0.240724 | Focal: 0.002529 | Lovasz: 0.238195
+Epoch [11/30] Iter [0151/0436] | Loss: 0.166859 | Focal: 0.001689 | Lovasz: 0.165170
+Epoch [11/30] Iter [0201/0436] | Loss: 0.133897 | Focal: 0.000899 | Lovasz: 0.132998
+Epoch [11/30] Iter [0251/0436] | Loss: 0.290742 | Focal: 0.002789 | Lovasz: 0.287953
+Epoch [11/30] Iter [0301/0436] | Loss: 0.178191 | Focal: 0.000636 | Lovasz: 0.177555
+Epoch [11/30] Iter [0351/0436] | Loss: 0.160482 | Focal: 0.002014 | Lovasz: 0.158469
+Epoch [11/30] Iter [0401/0436] | Loss: 0.180708 | Focal: 0.000659 | Lovasz: 0.180049
+
+Epoch 11 Training Finished
+Train Loss: 0.200930
+Focal Loss: 0.002231
+Lovasz Loss: 0.198699
+
+==============================================================================
+Validation Results - Epoch 11
+==============================================================================
+Validation Loss: 0.188299
+------------------------------------------------------------------------------
+Background         | IoU: 0.9921 | Dice: 0.9960 | Acc: 0.9960 | GT pixels: 217639948
+Crack              | IoU: 0.6378 | Dice: 0.7789 | Acc: 0.7259 | GT pixels: 1394131
+Exposed rebar      | IoU: 0.7226 | Dice: 0.8390 | Acc: 0.8036 | GT pixels: 2210923
+Spalling           | IoU: 0.3274 | Dice: 0.4933 | Acc: 0.8853 | GT pixels: 256950
+------------------------------------------------------------------------------
+All-class mIoU:   0.6700
+Foreground mIoU:  0.5626
+All-class mDice:  0.7768
+Foreground mDice: 0.7037
+Pixel Accuracy:   0.9922
+==============================================================================
+
+Learning rates after epoch 11 : decoder=0.00014070, simple_adapter=0.00014070, lora=0.00007037
+Epoch [12/30] Iter [0001/0436] | Loss: 0.235820 | Focal: 0.006401 | Lovasz: 0.229419
+Epoch [12/30] Iter [0051/0436] | Loss: 0.189871 | Focal: 0.001091 | Lovasz: 0.188780
+Epoch [12/30] Iter [0101/0436] | Loss: 0.183262 | Focal: 0.001173 | Lovasz: 0.182089
+Epoch [12/30] Iter [0151/0436] | Loss: 0.118847 | Focal: 0.000684 | Lovasz: 0.118163
+Epoch [12/30] Iter [0201/0436] | Loss: 0.168394 | Focal: 0.000917 | Lovasz: 0.167476
+Epoch [12/30] Iter [0251/0436] | Loss: 0.181645 | Focal: 0.001039 | Lovasz: 0.180606
+Epoch [12/30] Iter [0301/0436] | Loss: 0.221379 | Focal: 0.001724 | Lovasz: 0.219655
+Epoch [12/30] Iter [0351/0436] | Loss: 0.174898 | Focal: 0.000996 | Lovasz: 0.173902
+Epoch [12/30] Iter [0401/0436] | Loss: 0.163945 | Focal: 0.000602 | Lovasz: 0.163344
+
+Epoch 12 Training Finished
+Train Loss: 0.200459
+Focal Loss: 0.002257
+Lovasz Loss: 0.198202
+
+==============================================================================
+Validation Results - Epoch 12
+==============================================================================
+Validation Loss: 0.189074
+------------------------------------------------------------------------------
+Background         | IoU: 0.9923 | Dice: 0.9962 | Acc: 0.9950 | GT pixels: 217639948
+Crack              | IoU: 0.6338 | Dice: 0.7759 | Acc: 0.7176 | GT pixels: 1394131
+Exposed rebar      | IoU: 0.6690 | Dice: 0.8017 | Acc: 0.9210 | GT pixels: 2210923
+Spalling           | IoU: 0.7060 | Dice: 0.8277 | Acc: 0.9136 | GT pixels: 256950
+------------------------------------------------------------------------------
+All-class mIoU:   0.7503
+Foreground mIoU:  0.6696
+All-class mDice:  0.8503
+Foreground mDice: 0.8017
+Pixel Accuracy:   0.9924
+==============================================================================
+
+New best: G-Q, epoch=12, mIoU=0.7503, saved to work_dir/feature_source_F3_GQ_4class_1008x1008/FeatureSource-F3-GQ-best.pth
+Learning rates after epoch 12 : decoder=0.00013094, simple_adapter=0.00013094, lora=0.00006549
+Epoch [13/30] Iter [0001/0436] | Loss: 0.300354 | Focal: 0.002042 | Lovasz: 0.298312
+Epoch [13/30] Iter [0051/0436] | Loss: 0.171438 | Focal: 0.001012 | Lovasz: 0.170427
+Epoch [13/30] Iter [0101/0436] | Loss: 0.118171 | Focal: 0.000463 | Lovasz: 0.117709
+Epoch [13/30] Iter [0151/0436] | Loss: 0.181162 | Focal: 0.001417 | Lovasz: 0.179745
+Epoch [13/30] Iter [0201/0436] | Loss: 0.150416 | Focal: 0.000586 | Lovasz: 0.149830
+Epoch [13/30] Iter [0251/0436] | Loss: 0.168879 | Focal: 0.001150 | Lovasz: 0.167729
+Epoch [13/30] Iter [0301/0436] | Loss: 0.219194 | Focal: 0.001372 | Lovasz: 0.217821
+Epoch [13/30] Iter [0351/0436] | Loss: 0.235056 | Focal: 0.000634 | Lovasz: 0.234422
+Epoch [13/30] Iter [0401/0436] | Loss: 0.146338 | Focal: 0.000966 | Lovasz: 0.145371
+
+Epoch 13 Training Finished
+Train Loss: 0.196148
+Focal Loss: 0.001999
+Lovasz Loss: 0.194149
+
+==============================================================================
+Validation Results - Epoch 13
+==============================================================================
+Validation Loss: 0.187844
+------------------------------------------------------------------------------
+Background         | IoU: 0.9931 | Dice: 0.9966 | Acc: 0.9961 | GT pixels: 217639948
+Crack              | IoU: 0.6231 | Dice: 0.7678 | Acc: 0.6929 | GT pixels: 1394131
+Exposed rebar      | IoU: 0.7221 | Dice: 0.8386 | Acc: 0.8982 | GT pixels: 2210923
+Spalling           | IoU: 0.5597 | Dice: 0.7177 | Acc: 0.9089 | GT pixels: 256950
+------------------------------------------------------------------------------
+All-class mIoU:   0.7245
+Foreground mIoU:  0.6350
+All-class mDice:  0.8302
+Foreground mDice: 0.7747
+Pixel Accuracy:   0.9932
+==============================================================================
+
+Learning rates after epoch 13 : decoder=0.00012083, simple_adapter=0.00012083, lora=0.00006044
+Epoch [14/30] Iter [0001/0436] | Loss: 0.198444 | Focal: 0.001228 | Lovasz: 0.197216
+Epoch [14/30] Iter [0051/0436] | Loss: 0.184474 | Focal: 0.000574 | Lovasz: 0.183900
+Epoch [14/30] Iter [0101/0436] | Loss: 0.207934 | Focal: 0.002921 | Lovasz: 0.205014
+Epoch [14/30] Iter [0151/0436] | Loss: 0.176819 | Focal: 0.001293 | Lovasz: 0.175526
+Epoch [14/30] Iter [0201/0436] | Loss: 0.133338 | Focal: 0.000753 | Lovasz: 0.132585
+Epoch [14/30] Iter [0251/0436] | Loss: 0.241454 | Focal: 0.002308 | Lovasz: 0.239146
+Epoch [14/30] Iter [0301/0436] | Loss: 0.185043 | Focal: 0.012729 | Lovasz: 0.172314
+Epoch [14/30] Iter [0351/0436] | Loss: 0.293667 | Focal: 0.005436 | Lovasz: 0.288231
+Epoch [14/30] Iter [0401/0436] | Loss: 0.145649 | Focal: 0.001104 | Lovasz: 0.144545
+
+Epoch 14 Training Finished
+Train Loss: 0.194221
+Focal Loss: 0.002051
+Lovasz Loss: 0.192171
+
+==============================================================================
+Validation Results - Epoch 14
+==============================================================================
+Validation Loss: 0.181919
+------------------------------------------------------------------------------
+Background         | IoU: 0.9934 | Dice: 0.9967 | Acc: 0.9966 | GT pixels: 217639948
+Crack              | IoU: 0.6315 | Dice: 0.7741 | Acc: 0.7124 | GT pixels: 1394131
+Exposed rebar      | IoU: 0.7218 | Dice: 0.8384 | Acc: 0.8646 | GT pixels: 2210923
+Spalling           | IoU: 0.6160 | Dice: 0.7624 | Acc: 0.9084 | GT pixels: 256950
+------------------------------------------------------------------------------
+All-class mIoU:   0.7407
+Foreground mIoU:  0.6564
+All-class mDice:  0.8429
+Foreground mDice: 0.7916
+Pixel Accuracy:   0.9934
+==============================================================================
+
+Learning rates after epoch 14 : decoder=0.00011050, simple_adapter=0.00011050, lora=0.00005527
+Epoch [15/30] Iter [0001/0436] | Loss: 0.167958 | Focal: 0.000993 | Lovasz: 0.166966
+Epoch [15/30] Iter [0051/0436] | Loss: 0.178035 | Focal: 0.000629 | Lovasz: 0.177406
+Epoch [15/30] Iter [0101/0436] | Loss: 0.171573 | Focal: 0.000995 | Lovasz: 0.170578
+Epoch [15/30] Iter [0151/0436] | Loss: 0.134125 | Focal: 0.000983 | Lovasz: 0.133142
+Epoch [15/30] Iter [0201/0436] | Loss: 0.198637 | Focal: 0.001714 | Lovasz: 0.196924
+Epoch [15/30] Iter [0251/0436] | Loss: 0.220037 | Focal: 0.000611 | Lovasz: 0.219426
+Epoch [15/30] Iter [0301/0436] | Loss: 0.234322 | Focal: 0.001346 | Lovasz: 0.232976
+Epoch [15/30] Iter [0351/0436] | Loss: 0.149430 | Focal: 0.002156 | Lovasz: 0.147274
+Epoch [15/30] Iter [0401/0436] | Loss: 0.273260 | Focal: 0.002270 | Lovasz: 0.270990
+
+Epoch 15 Training Finished
+Train Loss: 0.190492
+Focal Loss: 0.001946
+Lovasz Loss: 0.188545
+
+==============================================================================
+Validation Results - Epoch 15
+==============================================================================
+Validation Loss: 0.182614
+------------------------------------------------------------------------------
+Background         | IoU: 0.9934 | Dice: 0.9967 | Acc: 0.9973 | GT pixels: 217639948
+Crack              | IoU: 0.6449 | Dice: 0.7841 | Acc: 0.7363 | GT pixels: 1394131
+Exposed rebar      | IoU: 0.7138 | Dice: 0.8330 | Acc: 0.7817 | GT pixels: 2210923
+Spalling           | IoU: 0.5369 | Dice: 0.6987 | Acc: 0.9436 | GT pixels: 256950
+------------------------------------------------------------------------------
+All-class mIoU:   0.7222
+Foreground mIoU:  0.6319
+All-class mDice:  0.8281
+Foreground mDice: 0.7719
+Pixel Accuracy:   0.9934
+==============================================================================
+
+Learning rates after epoch 15 : decoder=0.00010005, simple_adapter=0.00010005, lora=0.00005005
+Epoch [16/30] Iter [0001/0436] | Loss: 0.129459 | Focal: 0.000605 | Lovasz: 0.128854
+Epoch [16/30] Iter [0051/0436] | Loss: 0.311794 | Focal: 0.001742 | Lovasz: 0.310052
+Epoch [16/30] Iter [0101/0436] | Loss: 0.194747 | Focal: 0.001070 | Lovasz: 0.193678
+Epoch [16/30] Iter [0151/0436] | Loss: 0.330423 | Focal: 0.004378 | Lovasz: 0.326045
+Epoch [16/30] Iter [0201/0436] | Loss: 0.315239 | Focal: 0.006997 | Lovasz: 0.308242
+Epoch [16/30] Iter [0251/0436] | Loss: 0.174356 | Focal: 0.001049 | Lovasz: 0.173306
+Epoch [16/30] Iter [0301/0436] | Loss: 0.163798 | Focal: 0.001914 | Lovasz: 0.161884
+Epoch [16/30] Iter [0351/0436] | Loss: 0.299460 | Focal: 0.003045 | Lovasz: 0.296415
+Epoch [16/30] Iter [0401/0436] | Loss: 0.196780 | Focal: 0.001911 | Lovasz: 0.194870
+
+Epoch 16 Training Finished
+Train Loss: 0.191360
+Focal Loss: 0.002002
+Lovasz Loss: 0.189358
+
+==============================================================================
+Validation Results - Epoch 16
+==============================================================================
+Validation Loss: 0.176557
+------------------------------------------------------------------------------
+Background         | IoU: 0.9938 | Dice: 0.9969 | Acc: 0.9969 | GT pixels: 217639948
+Crack              | IoU: 0.6524 | Dice: 0.7897 | Acc: 0.7664 | GT pixels: 1394131
+Exposed rebar      | IoU: 0.7259 | Dice: 0.8412 | Acc: 0.8543 | GT pixels: 2210923
+Spalling           | IoU: 0.7257 | Dice: 0.8410 | Acc: 0.8619 | GT pixels: 256950
+------------------------------------------------------------------------------
+All-class mIoU:   0.7744
+Foreground mIoU:  0.7013
+All-class mDice:  0.8672
+Foreground mDice: 0.8240
+Pixel Accuracy:   0.9938
+==============================================================================
+
+New best: G-Q, epoch=16, mIoU=0.7744, saved to work_dir/feature_source_F3_GQ_4class_1008x1008/FeatureSource-F3-GQ-best.pth
+Learning rates after epoch 16 : decoder=0.00008960, simple_adapter=0.00008960, lora=0.00004483
+Epoch [17/30] Iter [0001/0436] | Loss: 0.235151 | Focal: 0.000767 | Lovasz: 0.234384
+Epoch [17/30] Iter [0051/0436] | Loss: 0.170822 | Focal: 0.003126 | Lovasz: 0.167696
+Epoch [17/30] Iter [0101/0436] | Loss: 0.200320 | Focal: 0.001542 | Lovasz: 0.198778
+Epoch [17/30] Iter [0151/0436] | Loss: 0.213920 | Focal: 0.002007 | Lovasz: 0.211912
+Epoch [17/30] Iter [0201/0436] | Loss: 0.194221 | Focal: 0.001431 | Lovasz: 0.192790
+Epoch [17/30] Iter [0251/0436] | Loss: 0.148244 | Focal: 0.000569 | Lovasz: 0.147675
+Epoch [17/30] Iter [0301/0436] | Loss: 0.245088 | Focal: 0.000678 | Lovasz: 0.244410
+Epoch [17/30] Iter [0351/0436] | Loss: 0.226871 | Focal: 0.000888 | Lovasz: 0.225983
+Epoch [17/30] Iter [0401/0436] | Loss: 0.147150 | Focal: 0.000939 | Lovasz: 0.146210
+
+Epoch 17 Training Finished
+Train Loss: 0.184555
+Focal Loss: 0.001838
+Lovasz Loss: 0.182716
+
+==============================================================================
+Validation Results - Epoch 17
+==============================================================================
+Validation Loss: 0.176672
+------------------------------------------------------------------------------
+Background         | IoU: 0.9939 | Dice: 0.9970 | Acc: 0.9969 | GT pixels: 217639948
+Crack              | IoU: 0.6558 | Dice: 0.7921 | Acc: 0.7785 | GT pixels: 1394131
+Exposed rebar      | IoU: 0.7404 | Dice: 0.8508 | Acc: 0.8450 | GT pixels: 2210923
+Spalling           | IoU: 0.6713 | Dice: 0.8033 | Acc: 0.9328 | GT pixels: 256950
+------------------------------------------------------------------------------
+All-class mIoU:   0.7654
+Foreground mIoU:  0.6892
+All-class mDice:  0.8608
+Foreground mDice: 0.8154
+Pixel Accuracy:   0.9940
+==============================================================================
+
+Learning rates after epoch 17 : decoder=0.00007927, simple_adapter=0.00007927, lora=0.00003966
+Epoch [18/30] Iter [0001/0436] | Loss: 0.233065 | Focal: 0.001098 | Lovasz: 0.231967
+Epoch [18/30] Iter [0051/0436] | Loss: 0.142534 | Focal: 0.002576 | Lovasz: 0.139957
+Epoch [18/30] Iter [0101/0436] | Loss: 0.154654 | Focal: 0.001108 | Lovasz: 0.153546
+Epoch [18/30] Iter [0151/0436] | Loss: 0.172429 | Focal: 0.000995 | Lovasz: 0.171435
+Epoch [18/30] Iter [0201/0436] | Loss: 0.160746 | Focal: 0.001433 | Lovasz: 0.159313
+Epoch [18/30] Iter [0251/0436] | Loss: 0.174839 | Focal: 0.001387 | Lovasz: 0.173452
+Epoch [18/30] Iter [0301/0436] | Loss: 0.163663 | Focal: 0.001021 | Lovasz: 0.162641
+Epoch [18/30] Iter [0351/0436] | Loss: 0.262424 | Focal: 0.003604 | Lovasz: 0.258820
+Epoch [18/30] Iter [0401/0436] | Loss: 0.160855 | Focal: 0.001148 | Lovasz: 0.159707
+
+Epoch 18 Training Finished
+Train Loss: 0.184601
+Focal Loss: 0.001743
+Lovasz Loss: 0.182858
+
+==============================================================================
+Validation Results - Epoch 18
+==============================================================================
+Validation Loss: 0.176755
+------------------------------------------------------------------------------
+Background         | IoU: 0.9940 | Dice: 0.9970 | Acc: 0.9974 | GT pixels: 217639948
+Crack              | IoU: 0.6439 | Dice: 0.7834 | Acc: 0.7257 | GT pixels: 1394131
+Exposed rebar      | IoU: 0.7519 | Dice: 0.8584 | Acc: 0.8448 | GT pixels: 2210923
+Spalling           | IoU: 0.6144 | Dice: 0.7611 | Acc: 0.9109 | GT pixels: 256950
+------------------------------------------------------------------------------
+All-class mIoU:   0.7510
+Foreground mIoU:  0.6701
+All-class mDice:  0.8500
+Foreground mDice: 0.8010
+Pixel Accuracy:   0.9940
+==============================================================================
+
+Learning rates after epoch 18 : decoder=0.00006916, simple_adapter=0.00006916, lora=0.00003461
+Epoch [19/30] Iter [0001/0436] | Loss: 0.145792 | Focal: 0.004335 | Lovasz: 0.141457
+Epoch [19/30] Iter [0051/0436] | Loss: 0.216398 | Focal: 0.002237 | Lovasz: 0.214161
+Epoch [19/30] Iter [0101/0436] | Loss: 0.146972 | Focal: 0.000499 | Lovasz: 0.146473
+Epoch [19/30] Iter [0151/0436] | Loss: 0.202278 | Focal: 0.000911 | Lovasz: 0.201367
+Epoch [19/30] Iter [0201/0436] | Loss: 0.134966 | Focal: 0.000324 | Lovasz: 0.134642
+Epoch [19/30] Iter [0251/0436] | Loss: 0.243044 | Focal: 0.001828 | Lovasz: 0.241217
+Epoch [19/30] Iter [0301/0436] | Loss: 0.190144 | Focal: 0.000777 | Lovasz: 0.189367
+Epoch [19/30] Iter [0351/0436] | Loss: 0.180806 | Focal: 0.001628 | Lovasz: 0.179178
+Epoch [19/30] Iter [0401/0436] | Loss: 0.139747 | Focal: 0.000653 | Lovasz: 0.139094
+
+Epoch 19 Training Finished
+Train Loss: 0.183654
+Focal Loss: 0.001723
+Lovasz Loss: 0.181931
+
+==============================================================================
+Validation Results - Epoch 19
+==============================================================================
+Validation Loss: 0.174841
+------------------------------------------------------------------------------
+Background         | IoU: 0.9942 | Dice: 0.9971 | Acc: 0.9974 | GT pixels: 217639948
+Crack              | IoU: 0.6512 | Dice: 0.7888 | Acc: 0.7416 | GT pixels: 1394131
+Exposed rebar      | IoU: 0.7467 | Dice: 0.8550 | Acc: 0.8571 | GT pixels: 2210923
+Spalling           | IoU: 0.7655 | Dice: 0.8672 | Acc: 0.8911 | GT pixels: 256950
+------------------------------------------------------------------------------
+All-class mIoU:   0.7894
+Foreground mIoU:  0.7211
+All-class mDice:  0.8770
+Foreground mDice: 0.8370
+Pixel Accuracy:   0.9943
+==============================================================================
+
+New best: G-Q, epoch=19, mIoU=0.7894, saved to work_dir/feature_source_F3_GQ_4class_1008x1008/FeatureSource-F3-GQ-best.pth
+Learning rates after epoch 19 : decoder=0.00005940, simple_adapter=0.00005940, lora=0.00002973
+Epoch [20/30] Iter [0001/0436] | Loss: 0.117679 | Focal: 0.000686 | Lovasz: 0.116994
+Epoch [20/30] Iter [0051/0436] | Loss: 0.139655 | Focal: 0.001078 | Lovasz: 0.138577
+Epoch [20/30] Iter [0101/0436] | Loss: 0.200725 | Focal: 0.001249 | Lovasz: 0.199477
+Epoch [20/30] Iter [0151/0436] | Loss: 0.137952 | Focal: 0.001503 | Lovasz: 0.136449
+Epoch [20/30] Iter [0201/0436] | Loss: 0.126845 | Focal: 0.001064 | Lovasz: 0.125781
+Epoch [20/30] Iter [0251/0436] | Loss: 0.049217 | Focal: 0.000337 | Lovasz: 0.048880
+Epoch [20/30] Iter [0301/0436] | Loss: 0.136669 | Focal: 0.000853 | Lovasz: 0.135815
+Epoch [20/30] Iter [0351/0436] | Loss: 0.171789 | Focal: 0.001746 | Lovasz: 0.170043
+Epoch [20/30] Iter [0401/0436] | Loss: 0.235263 | Focal: 0.001147 | Lovasz: 0.234116
+
+Epoch 20 Training Finished
+Train Loss: 0.181992
+Focal Loss: 0.001695
+Lovasz Loss: 0.180297
+
+==============================================================================
+Validation Results - Epoch 20
+==============================================================================
+Validation Loss: 0.173216
+------------------------------------------------------------------------------
+Background         | IoU: 0.9942 | Dice: 0.9971 | Acc: 0.9973 | GT pixels: 217639948
+Crack              | IoU: 0.6504 | Dice: 0.7882 | Acc: 0.7458 | GT pixels: 1394131
+Exposed rebar      | IoU: 0.7596 | Dice: 0.8634 | Acc: 0.8614 | GT pixels: 2210923
+Spalling           | IoU: 0.6915 | Dice: 0.8176 | Acc: 0.9173 | GT pixels: 256950
+------------------------------------------------------------------------------
+All-class mIoU:   0.7739
+Foreground mIoU:  0.7005
+All-class mDice:  0.8666
+Foreground mDice: 0.8231
+Pixel Accuracy:   0.9943
+==============================================================================
+
+Learning rates after epoch 20 : decoder=0.00005008, simple_adapter=0.00005008, lora=0.00002508
+Epoch [21/30] Iter [0001/0436] | Loss: 0.112661 | Focal: 0.000584 | Lovasz: 0.112077
+Epoch [21/30] Iter [0051/0436] | Loss: 0.174534 | Focal: 0.001602 | Lovasz: 0.172932
+Epoch [21/30] Iter [0101/0436] | Loss: 0.116429 | Focal: 0.000617 | Lovasz: 0.115812
+Epoch [21/30] Iter [0151/0436] | Loss: 0.176489 | Focal: 0.001260 | Lovasz: 0.175229
+Epoch [21/30] Iter [0201/0436] | Loss: 0.224719 | Focal: 0.003178 | Lovasz: 0.221540
+Epoch [21/30] Iter [0251/0436] | Loss: 0.170189 | Focal: 0.000975 | Lovasz: 0.169214
+Epoch [21/30] Iter [0301/0436] | Loss: 0.239227 | Focal: 0.002852 | Lovasz: 0.236375
+Epoch [21/30] Iter [0351/0436] | Loss: 0.126754 | Focal: 0.000773 | Lovasz: 0.125982
+Epoch [21/30] Iter [0401/0436] | Loss: 0.131359 | Focal: 0.003156 | Lovasz: 0.128203
+
+Epoch 21 Training Finished
+Train Loss: 0.180487
+Focal Loss: 0.001677
+Lovasz Loss: 0.178810
+
+==============================================================================
+Validation Results - Epoch 21
+==============================================================================
+Validation Loss: 0.173967
+------------------------------------------------------------------------------
+Background         | IoU: 0.9944 | Dice: 0.9972 | Acc: 0.9977 | GT pixels: 217639948
+Crack              | IoU: 0.6513 | Dice: 0.7888 | Acc: 0.7453 | GT pixels: 1394131
+Exposed rebar      | IoU: 0.7579 | Dice: 0.8623 | Acc: 0.8525 | GT pixels: 2210923
+Spalling           | IoU: 0.8004 | Dice: 0.8892 | Acc: 0.8928 | GT pixels: 256950
+------------------------------------------------------------------------------
+All-class mIoU:   0.8010
+Foreground mIoU:  0.7365
+All-class mDice:  0.8844
+Foreground mDice: 0.8467
+Pixel Accuracy:   0.9945
+==============================================================================
+
+New best: G-Q, epoch=21, mIoU=0.8010, saved to work_dir/feature_source_F3_GQ_4class_1008x1008/FeatureSource-F3-GQ-best.pth
+Learning rates after epoch 21 : decoder=0.00004130, simple_adapter=0.00004130, lora=0.00002069
+Epoch [22/30] Iter [0001/0436] | Loss: 0.260215 | Focal: 0.004617 | Lovasz: 0.255598
+Epoch [22/30] Iter [0051/0436] | Loss: 0.200184 | Focal: 0.006323 | Lovasz: 0.193861
+Epoch [22/30] Iter [0101/0436] | Loss: 0.176392 | Focal: 0.000541 | Lovasz: 0.175850
+Epoch [22/30] Iter [0151/0436] | Loss: 0.179385 | Focal: 0.001949 | Lovasz: 0.177437
+Epoch [22/30] Iter [0201/0436] | Loss: 0.155690 | Focal: 0.000540 | Lovasz: 0.155149
+Epoch [22/30] Iter [0251/0436] | Loss: 0.136440 | Focal: 0.000889 | Lovasz: 0.135551
+Epoch [22/30] Iter [0301/0436] | Loss: 0.157107 | Focal: 0.001304 | Lovasz: 0.155802
+Epoch [22/30] Iter [0351/0436] | Loss: 0.111016 | Focal: 0.001026 | Lovasz: 0.109990
+Epoch [22/30] Iter [0401/0436] | Loss: 0.164011 | Focal: 0.000749 | Lovasz: 0.163262
+
+Epoch 22 Training Finished
+Train Loss: 0.179880
+Focal Loss: 0.001636
+Lovasz Loss: 0.178244
+
+==============================================================================
+Validation Results - Epoch 22
+==============================================================================
+Validation Loss: 0.175043
+------------------------------------------------------------------------------
+Background         | IoU: 0.9944 | Dice: 0.9972 | Acc: 0.9979 | GT pixels: 217639948
+Crack              | IoU: 0.6424 | Dice: 0.7822 | Acc: 0.7213 | GT pixels: 1394131
+Exposed rebar      | IoU: 0.7577 | Dice: 0.8622 | Acc: 0.8427 | GT pixels: 2210923
+Spalling           | IoU: 0.7920 | Dice: 0.8839 | Acc: 0.8976 | GT pixels: 256950
+------------------------------------------------------------------------------
+All-class mIoU:   0.7966
+Foreground mIoU:  0.7307
+All-class mDice:  0.8814
+Foreground mDice: 0.8428
+Pixel Accuracy:   0.9945
+==============================================================================
+
+Learning rates after epoch 22 : decoder=0.00003317, simple_adapter=0.00003317, lora=0.00001663
+Epoch [23/30] Iter [0001/0436] | Loss: 0.203982 | Focal: 0.001005 | Lovasz: 0.202977
+Epoch [23/30] Iter [0051/0436] | Loss: 0.128090 | Focal: 0.001279 | Lovasz: 0.126811
+Epoch [23/30] Iter [0101/0436] | Loss: 0.164448 | Focal: 0.001417 | Lovasz: 0.163030
+Epoch [23/30] Iter [0151/0436] | Loss: 0.237723 | Focal: 0.002105 | Lovasz: 0.235618
+Epoch [23/30] Iter [0201/0436] | Loss: 0.116874 | Focal: 0.000506 | Lovasz: 0.116368
+Epoch [23/30] Iter [0251/0436] | Loss: 0.192286 | Focal: 0.000899 | Lovasz: 0.191386
+Epoch [23/30] Iter [0301/0436] | Loss: 0.172779 | Focal: 0.001852 | Lovasz: 0.170927
+Epoch [23/30] Iter [0351/0436] | Loss: 0.172701 | Focal: 0.002363 | Lovasz: 0.170338
+Epoch [23/30] Iter [0401/0436] | Loss: 0.249084 | Focal: 0.001327 | Lovasz: 0.247757
+
+Epoch 23 Training Finished
+Train Loss: 0.178041
+Focal Loss: 0.001640
+Lovasz Loss: 0.176401
+
+==============================================================================
+Validation Results - Epoch 23
+==============================================================================
+Validation Loss: 0.170566
+------------------------------------------------------------------------------
+Background         | IoU: 0.9943 | Dice: 0.9972 | Acc: 0.9974 | GT pixels: 217639948
+Crack              | IoU: 0.6558 | Dice: 0.7921 | Acc: 0.7578 | GT pixels: 1394131
+Exposed rebar      | IoU: 0.7541 | Dice: 0.8598 | Acc: 0.8567 | GT pixels: 2210923
+Spalling           | IoU: 0.7727 | Dice: 0.8718 | Acc: 0.9070 | GT pixels: 256950
+------------------------------------------------------------------------------
+All-class mIoU:   0.7942
+Foreground mIoU:  0.7275
+All-class mDice:  0.8802
+Foreground mDice: 0.8412
+Pixel Accuracy:   0.9944
+==============================================================================
+
+Learning rates after epoch 23 : decoder=0.00002577, simple_adapter=0.00002577, lora=0.00001293
+Epoch [24/30] Iter [0001/0436] | Loss: 0.141826 | Focal: 0.001054 | Lovasz: 0.140772
+Epoch [24/30] Iter [0051/0436] | Loss: 0.166491 | Focal: 0.001078 | Lovasz: 0.165414
+Epoch [24/30] Iter [0101/0436] | Loss: 0.169864 | Focal: 0.001049 | Lovasz: 0.168815
+Epoch [24/30] Iter [0151/0436] | Loss: 0.386743 | Focal: 0.006933 | Lovasz: 0.379810
+Epoch [24/30] Iter [0201/0436] | Loss: 0.127307 | Focal: 0.000595 | Lovasz: 0.126713
+Epoch [24/30] Iter [0251/0436] | Loss: 0.078286 | Focal: 0.001272 | Lovasz: 0.077014
+Epoch [24/30] Iter [0301/0436] | Loss: 0.165251 | Focal: 0.002286 | Lovasz: 0.162965
+Epoch [24/30] Iter [0351/0436] | Loss: 0.225040 | Focal: 0.002697 | Lovasz: 0.222344
+Epoch [24/30] Iter [0401/0436] | Loss: 0.197621 | Focal: 0.001446 | Lovasz: 0.196175
+
+Epoch 24 Training Finished
+Train Loss: 0.178052
+Focal Loss: 0.001690
+Lovasz Loss: 0.176362
+
+==============================================================================
+Validation Results - Epoch 24
+==============================================================================
+Validation Loss: 0.172046
+------------------------------------------------------------------------------
+Background         | IoU: 0.9943 | Dice: 0.9971 | Acc: 0.9973 | GT pixels: 217639948
+Crack              | IoU: 0.6522 | Dice: 0.7895 | Acc: 0.7469 | GT pixels: 1394131
+Exposed rebar      | IoU: 0.7543 | Dice: 0.8600 | Acc: 0.8703 | GT pixels: 2210923
+Spalling           | IoU: 0.7579 | Dice: 0.8623 | Acc: 0.9100 | GT pixels: 256950
+------------------------------------------------------------------------------
+All-class mIoU:   0.7897
+Foreground mIoU:  0.7215
+All-class mDice:  0.8772
+Foreground mDice: 0.8372
+Pixel Accuracy:   0.9943
+==============================================================================
+
+Learning rates after epoch 24 : decoder=0.00001919, simple_adapter=0.00001919, lora=0.00000964
+Epoch [25/30] Iter [0001/0436] | Loss: 0.305478 | Focal: 0.006314 | Lovasz: 0.299164
+Epoch [25/30] Iter [0051/0436] | Loss: 0.285143 | Focal: 0.003521 | Lovasz: 0.281622
+Epoch [25/30] Iter [0101/0436] | Loss: 0.159629 | Focal: 0.002066 | Lovasz: 0.157563
+Epoch [25/30] Iter [0151/0436] | Loss: 0.156281 | Focal: 0.001143 | Lovasz: 0.155138
+Epoch [25/30] Iter [0201/0436] | Loss: 0.174472 | Focal: 0.000905 | Lovasz: 0.173566
+Epoch [25/30] Iter [0251/0436] | Loss: 0.140563 | Focal: 0.000857 | Lovasz: 0.139706
+Epoch [25/30] Iter [0301/0436] | Loss: 0.108494 | Focal: 0.000427 | Lovasz: 0.108067
+Epoch [25/30] Iter [0351/0436] | Loss: 0.165322 | Focal: 0.002033 | Lovasz: 0.163289
+Epoch [25/30] Iter [0401/0436] | Loss: 0.156021 | Focal: 0.001584 | Lovasz: 0.154437
+
+Epoch 25 Training Finished
+Train Loss: 0.177994
+Focal Loss: 0.001577
+Lovasz Loss: 0.176417
+
+==============================================================================
+Validation Results - Epoch 25
+==============================================================================
+Validation Loss: 0.171155
+------------------------------------------------------------------------------
+Background         | IoU: 0.9944 | Dice: 0.9972 | Acc: 0.9977 | GT pixels: 217639948
+Crack              | IoU: 0.6549 | Dice: 0.7914 | Acc: 0.7525 | GT pixels: 1394131
+Exposed rebar      | IoU: 0.7528 | Dice: 0.8590 | Acc: 0.8500 | GT pixels: 2210923
+Spalling           | IoU: 0.8163 | Dice: 0.8989 | Acc: 0.8736 | GT pixels: 256950
+------------------------------------------------------------------------------
+All-class mIoU:   0.8046
+Foreground mIoU:  0.7413
+All-class mDice:  0.8866
+Foreground mDice: 0.8498
+Pixel Accuracy:   0.9945
+==============================================================================
+
+New best: G-Q, epoch=25, mIoU=0.8046, saved to work_dir/feature_source_F3_GQ_4class_1008x1008/FeatureSource-F3-GQ-best.pth
+Learning rates after epoch 25 : decoder=0.00001349, simple_adapter=0.00001349, lora=0.00000679
+Epoch [26/30] Iter [0001/0436] | Loss: 0.186840 | Focal: 0.001137 | Lovasz: 0.185704
+Epoch [26/30] Iter [0051/0436] | Loss: 0.149473 | Focal: 0.000910 | Lovasz: 0.148563
+Epoch [26/30] Iter [0101/0436] | Loss: 0.168838 | Focal: 0.001455 | Lovasz: 0.167383
+Epoch [26/30] Iter [0151/0436] | Loss: 0.242835 | Focal: 0.001885 | Lovasz: 0.240950
+Epoch [26/30] Iter [0201/0436] | Loss: 0.156618 | Focal: 0.001285 | Lovasz: 0.155333
+Epoch [26/30] Iter [0251/0436] | Loss: 0.172567 | Focal: 0.000541 | Lovasz: 0.172026
+Epoch [26/30] Iter [0301/0436] | Loss: 0.184497 | Focal: 0.001239 | Lovasz: 0.183258
+Epoch [26/30] Iter [0351/0436] | Loss: 0.168322 | Focal: 0.001628 | Lovasz: 0.166693
+Epoch [26/30] Iter [0401/0436] | Loss: 0.187902 | Focal: 0.000753 | Lovasz: 0.187150
+
+Epoch 26 Training Finished
+Train Loss: 0.173518
+Focal Loss: 0.001578
+Lovasz Loss: 0.171940
+
+==============================================================================
+Validation Results - Epoch 26
+==============================================================================
+Validation Loss: 0.170793
+------------------------------------------------------------------------------
+Background         | IoU: 0.9945 | Dice: 0.9972 | Acc: 0.9977 | GT pixels: 217639948
+Crack              | IoU: 0.6545 | Dice: 0.7912 | Acc: 0.7511 | GT pixels: 1394131
+Exposed rebar      | IoU: 0.7566 | Dice: 0.8614 | Acc: 0.8498 | GT pixels: 2210923
+Spalling           | IoU: 0.8089 | Dice: 0.8944 | Acc: 0.8926 | GT pixels: 256950
+------------------------------------------------------------------------------
+All-class mIoU:   0.8036
+Foreground mIoU:  0.7400
+All-class mDice:  0.8860
+Foreground mDice: 0.8490
+Pixel Accuracy:   0.9945
+==============================================================================
+
+Learning rates after epoch 26 : decoder=0.00000874, simple_adapter=0.00000874, lora=0.00000442
+Epoch [27/30] Iter [0001/0436] | Loss: 0.034232 | Focal: 0.000531 | Lovasz: 0.033701
+Epoch [27/30] Iter [0051/0436] | Loss: 0.150803 | Focal: 0.000847 | Lovasz: 0.149956
+Epoch [27/30] Iter [0101/0436] | Loss: 0.169757 | Focal: 0.002251 | Lovasz: 0.167506
+Epoch [27/30] Iter [0151/0436] | Loss: 0.189541 | Focal: 0.000817 | Lovasz: 0.188724
+Epoch [27/30] Iter [0201/0436] | Loss: 0.075106 | Focal: 0.003401 | Lovasz: 0.071705
+Epoch [27/30] Iter [0251/0436] | Loss: 0.148584 | Focal: 0.000554 | Lovasz: 0.148030
+Epoch [27/30] Iter [0301/0436] | Loss: 0.159057 | Focal: 0.002046 | Lovasz: 0.157011
+Epoch [27/30] Iter [0351/0436] | Loss: 0.160244 | Focal: 0.001975 | Lovasz: 0.158269
+Epoch [27/30] Iter [0401/0436] | Loss: 0.184711 | Focal: 0.001471 | Lovasz: 0.183240
+
+Epoch 27 Training Finished
+Train Loss: 0.175009
+Focal Loss: 0.001612
+Lovasz Loss: 0.173397
+
+==============================================================================
+Validation Results - Epoch 27
+==============================================================================
+Validation Loss: 0.169796
+------------------------------------------------------------------------------
+Background         | IoU: 0.9945 | Dice: 0.9972 | Acc: 0.9977 | GT pixels: 217639948
+Crack              | IoU: 0.6547 | Dice: 0.7913 | Acc: 0.7498 | GT pixels: 1394131
+Exposed rebar      | IoU: 0.7607 | Dice: 0.8641 | Acc: 0.8538 | GT pixels: 2210923
+Spalling           | IoU: 0.8047 | Dice: 0.8918 | Acc: 0.8993 | GT pixels: 256950
+------------------------------------------------------------------------------
+All-class mIoU:   0.8037
+Foreground mIoU:  0.7400
+All-class mDice:  0.8861
+Foreground mDice: 0.8491
+Pixel Accuracy:   0.9946
+==============================================================================
+
+Learning rates after epoch 27 : decoder=0.00000499, simple_adapter=0.00000499, lora=0.00000254
+Epoch [28/30] Iter [0001/0436] | Loss: 0.221171 | Focal: 0.001795 | Lovasz: 0.219376
+Epoch [28/30] Iter [0051/0436] | Loss: 0.218998 | Focal: 0.002457 | Lovasz: 0.216542
+Epoch [28/30] Iter [0101/0436] | Loss: 0.175649 | Focal: 0.002921 | Lovasz: 0.172729
+Epoch [28/30] Iter [0151/0436] | Loss: 0.185753 | Focal: 0.001704 | Lovasz: 0.184048
+Epoch [28/30] Iter [0201/0436] | Loss: 0.171885 | Focal: 0.001166 | Lovasz: 0.170719
+Epoch [28/30] Iter [0251/0436] | Loss: 0.205886 | Focal: 0.002508 | Lovasz: 0.203378
+Epoch [28/30] Iter [0301/0436] | Loss: 0.167281 | Focal: 0.000894 | Lovasz: 0.166387
+Epoch [28/30] Iter [0351/0436] | Loss: 0.166952 | Focal: 0.000820 | Lovasz: 0.166133
+Epoch [28/30] Iter [0401/0436] | Loss: 0.311047 | Focal: 0.006766 | Lovasz: 0.304280
+
+Epoch 28 Training Finished
+Train Loss: 0.176583
+Focal Loss: 0.001531
+Lovasz Loss: 0.175052
+
+==============================================================================
+Validation Results - Epoch 28
+==============================================================================
+Validation Loss: 0.170680
+------------------------------------------------------------------------------
+Background         | IoU: 0.9945 | Dice: 0.9973 | Acc: 0.9978 | GT pixels: 217639948
+Crack              | IoU: 0.6515 | Dice: 0.7890 | Acc: 0.7394 | GT pixels: 1394131
+Exposed rebar      | IoU: 0.7606 | Dice: 0.8640 | Acc: 0.8506 | GT pixels: 2210923
+Spalling           | IoU: 0.8140 | Dice: 0.8975 | Acc: 0.8875 | GT pixels: 256950
+------------------------------------------------------------------------------
+All-class mIoU:   0.8052
+Foreground mIoU:  0.7420
+All-class mDice:  0.8869
+Foreground mDice: 0.8502
+Pixel Accuracy:   0.9946
+==============================================================================
+
+New best: G-Q, epoch=28, mIoU=0.8052, saved to work_dir/feature_source_F3_GQ_4class_1008x1008/FeatureSource-F3-GQ-best.pth
+Learning rates after epoch 28 : decoder=0.00000228, simple_adapter=0.00000228, lora=0.00000119
+Epoch [29/30] Iter [0001/0436] | Loss: 0.192563 | Focal: 0.001405 | Lovasz: 0.191157
+Epoch [29/30] Iter [0051/0436] | Loss: 0.135617 | Focal: 0.000717 | Lovasz: 0.134900
+Epoch [29/30] Iter [0101/0436] | Loss: 0.208254 | Focal: 0.006583 | Lovasz: 0.201671
+Epoch [29/30] Iter [0151/0436] | Loss: 0.164006 | Focal: 0.000560 | Lovasz: 0.163446
+Epoch [29/30] Iter [0201/0436] | Loss: 0.115962 | Focal: 0.001045 | Lovasz: 0.114917
+Epoch [29/30] Iter [0251/0436] | Loss: 0.254782 | Focal: 0.001141 | Lovasz: 0.253641
+Epoch [29/30] Iter [0301/0436] | Loss: 0.123961 | Focal: 0.000373 | Lovasz: 0.123587
+Epoch [29/30] Iter [0351/0436] | Loss: 0.215375 | Focal: 0.002480 | Lovasz: 0.212895
+Epoch [29/30] Iter [0401/0436] | Loss: 0.164139 | Focal: 0.001318 | Lovasz: 0.162820
+
+Epoch 29 Training Finished
+Train Loss: 0.175056
+Focal Loss: 0.001525
+Lovasz Loss: 0.173531
+
+==============================================================================
+Validation Results - Epoch 29
+==============================================================================
+Validation Loss: 0.169857
+------------------------------------------------------------------------------
+Background         | IoU: 0.9945 | Dice: 0.9972 | Acc: 0.9976 | GT pixels: 217639948
+Crack              | IoU: 0.6548 | Dice: 0.7914 | Acc: 0.7494 | GT pixels: 1394131
+Exposed rebar      | IoU: 0.7600 | Dice: 0.8636 | Acc: 0.8596 | GT pixels: 2210923
+Spalling           | IoU: 0.8089 | Dice: 0.8944 | Acc: 0.8957 | GT pixels: 256950
+------------------------------------------------------------------------------
+All-class mIoU:   0.8046
+Foreground mIoU:  0.7413
+All-class mDice:  0.8867
+Foreground mDice: 0.8498
+Pixel Accuracy:   0.9946
+==============================================================================
+
+Learning rates after epoch 29 : decoder=0.00000065, simple_adapter=0.00000065, lora=0.00000037
+Epoch [30/30] Iter [0001/0436] | Loss: 0.153743 | Focal: 0.000603 | Lovasz: 0.153139
+Epoch [30/30] Iter [0051/0436] | Loss: 0.138873 | Focal: 0.001016 | Lovasz: 0.137857
+Epoch [30/30] Iter [0101/0436] | Loss: 0.196014 | Focal: 0.001564 | Lovasz: 0.194449
+Epoch [30/30] Iter [0151/0436] | Loss: 0.214334 | Focal: 0.004636 | Lovasz: 0.209698
+Epoch [30/30] Iter [0201/0436] | Loss: 0.283871 | Focal: 0.003996 | Lovasz: 0.279876
+Epoch [30/30] Iter [0251/0436] | Loss: 0.169326 | Focal: 0.000420 | Lovasz: 0.168906
+Epoch [30/30] Iter [0301/0436] | Loss: 0.199995 | Focal: 0.002798 | Lovasz: 0.197198
+Epoch [30/30] Iter [0351/0436] | Loss: 0.145793 | Focal: 0.001776 | Lovasz: 0.144017
+Epoch [30/30] Iter [0401/0436] | Loss: 0.243601 | Focal: 0.002620 | Lovasz: 0.240981
+
+Epoch 30 Training Finished
+Train Loss: 0.176152
+Focal Loss: 0.001599
+Lovasz Loss: 0.174553
+
+==============================================================================
+Validation Results - Epoch 30
+==============================================================================
+Validation Loss: 0.170449
+------------------------------------------------------------------------------
+Background         | IoU: 0.9945 | Dice: 0.9972 | Acc: 0.9978 | GT pixels: 217639948
+Crack              | IoU: 0.6538 | Dice: 0.7907 | Acc: 0.7465 | GT pixels: 1394131
+Exposed rebar      | IoU: 0.7591 | Dice: 0.8630 | Acc: 0.8489 | GT pixels: 2210923
+Spalling           | IoU: 0.8071 | Dice: 0.8933 | Acc: 0.8993 | GT pixels: 256950
+------------------------------------------------------------------------------
+All-class mIoU:   0.8036
+Foreground mIoU:  0.7400
+All-class mDice:  0.8861
+Foreground mDice: 0.8490
+Pixel Accuracy:   0.9946
+==============================================================================
+
+Learning rates after epoch 30 : decoder=0.00000010, simple_adapter=0.00000010, lora=0.00000010
+Training completed: G-Q best_epoch=28, best mIoU=0.8052
